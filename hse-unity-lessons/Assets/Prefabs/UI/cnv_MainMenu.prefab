@@ -863,7 +863,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b11219f1476121d4a926af8eea25e024, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  root: {fileID: 0}
+  root: {fileID: 7610618979666513096}
   btn_Play: {fileID: 5000976003954188153}
   btn_Exit: {fileID: 4400314917890087073}
 --- !u!1 &6858472374899514278

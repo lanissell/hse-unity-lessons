@@ -100,8 +100,8 @@ GameObject:
   - component: {fileID: 6200075165758018084}
   - component: {fileID: 2286453942439456198}
   - component: {fileID: 6157090371639518567}
-  - component: {fileID: 4701900430541250930}
   - component: {fileID: 2408567849485268377}
+  - component: {fileID: 4701900430541250930}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -287,6 +287,19 @@ MonoBehaviour:
     groundMask:
       serializedVersion: 2
       m_Bits: 128
+--- !u!114 &2408567849485268377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526184001077924726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f2c9ccecc5e4be080d63cbd1e307241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moneyView: {fileID: 0}
 --- !u!114 &4701900430541250930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,19 +312,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2e0827fe77549aea55f54b489e7e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moneyComponent: {fileID: 2408567849485268377}
   healthView: {fileID: 0}
-  <HealthSystem>k__BackingField:
-    maxHealth: 5
---- !u!114 &2408567849485268377
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3526184001077924726}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f2c9ccecc5e4be080d63cbd1e307241, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moneyView: {fileID: 0}
+  healView: {fileID: 0}
+  healthSystem:
+    maxHealth: 0

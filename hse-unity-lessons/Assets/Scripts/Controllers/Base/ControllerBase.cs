@@ -6,7 +6,7 @@ namespace Controllers.Base
     {
         protected T View { get; }
 
-        public ControllerBase(T view)
+        protected ControllerBase(T view)
         {
             View = view;
         }

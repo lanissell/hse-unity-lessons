@@ -19,7 +19,6 @@ namespace Player.Components
 
         [Header("Systems")]
         [Header("Movement")]
-
         [SerializeField]
         [Space(SpaceBetweenSystems)]
         private MoveSystem moveSystem;

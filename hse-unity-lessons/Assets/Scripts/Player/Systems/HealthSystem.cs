@@ -18,21 +18,21 @@ namespace Player.Systems
 
         private int health;
 
-        private int Health
+        public int CurrentHealth
         {
             get => health;
-            set => health = Mathf.Clamp(value, 0, maxHealth);
+            private set => health = Mathf.Clamp(value, 0, maxHealth);
         }
 
         public void TakeDamage(int heartsAmount)
         {
-            Health -= heartsAmount;
+            CurrentHealth -= heartsAmount;
             HealthRemoved?.Invoke(heartsAmount);
         }
 
         public void Heal(int heartsAmount)
         {
-            Health += heartsAmount;
+            CurrentHealth += heartsAmount;
             HealthAdded?.Invoke(heartsAmount);
         }
     }

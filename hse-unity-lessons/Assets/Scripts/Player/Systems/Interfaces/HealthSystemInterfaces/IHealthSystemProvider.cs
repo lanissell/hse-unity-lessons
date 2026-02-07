@@ -2,6 +2,6 @@
 {
     public interface IHealthSystemProvider
     {
-        HealthSystem HealthSystem { get; }
+        IHealthSystem HealthSystem { get; }
     }
 }

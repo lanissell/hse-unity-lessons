@@ -11,14 +11,16 @@ namespace Player.Components
         [SerializeField]
         private MoneyView moneyView;
 
-        [field: SerializeField]
-        public MoneySystem MoneySystem { get; private set; }
+        private MoneySystem moneySystem;
+
+        public IMoneySystem MoneySystem => moneySystem;
 
         private MoneyUIController moneyUIController;
 
         private void Awake()
         {
-            moneyUIController = new MoneyUIController(moneyView, MoneySystem);
+            moneySystem = new MoneySystem();
+            moneyUIController = new MoneyUIController(moneyView, moneySystem);
         }
 
         private void OnDestroy()

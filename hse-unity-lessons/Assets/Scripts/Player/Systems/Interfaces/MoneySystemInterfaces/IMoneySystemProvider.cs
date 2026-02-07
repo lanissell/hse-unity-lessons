@@ -2,6 +2,6 @@
 {
     public interface IMoneySystemProvider
     {
-        MoneySystem MoneySystem { get; }
+        IMoneySystem MoneySystem { get; }
     }
 }
