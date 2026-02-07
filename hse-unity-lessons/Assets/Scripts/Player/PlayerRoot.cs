@@ -1,10 +1,11 @@
 using Controllers;
 using Player.Systems;
+using Player.Systems.Interfaces;
 using UnityEngine;
 
 namespace Player
 {
-    public sealed class PlayerRoot : MonoBehaviour
+    public sealed class PlayerRoot : MonoBehaviour, IHealthSystemProvider
     {
         private const float SpaceBetweenSystems = 5.0f;
 
@@ -34,8 +35,8 @@ namespace Player
         [Space(SpaceBetweenSystems)]
         private HealthView healthView;
 
-        [SerializeField]
-        private HealthSystem healthSystem;
+        [field: SerializeField]
+        public HealthSystem HealthSystem { get; private set; }
 
         private HealthController healthController;
 
@@ -44,7 +45,7 @@ namespace Player
             moveSystem.Initialize(rigidbody);
             jumpSystem.Initialize(rigidbody);
 
-            healthController = new HealthController(healthSystem.MaxHealth, healthSystem, healthView);
+            healthController = new HealthController(HealthSystem.MaxHealth, HealthSystem, healthView);
         }
 
         private void OnEnable()

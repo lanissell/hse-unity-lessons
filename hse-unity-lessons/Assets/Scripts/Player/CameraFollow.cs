@@ -1,6 +1,6 @@
  using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public sealed class CameraFollow : MonoBehaviour
 {
     [SerializeField]
     private Transform target;

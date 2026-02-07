@@ -259,5 +259,5 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 128
   healthView: {fileID: 0}
-  healthSystem:
+  <HealthSystem>k__BackingField:
     maxHealth: 5

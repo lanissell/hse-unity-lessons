@@ -4,7 +4,7 @@ using System;
 
 namespace Controllers
 {
-    public class HealthController : ControllerBase<HealthView>, IDisposable
+    public sealed class HealthController : ControllerBase<HealthView>, IDisposable
     {
         private readonly IHealthChangeNotificator healthChangeNotificator;
 
