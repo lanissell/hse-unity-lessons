@@ -6,16 +6,16 @@ namespace Views.Base
     {
         [Header("Canvas")]
         [SerializeField]
-        private Canvas cnv_Canvas;
+        private GameObject root;
 
         public void Show()
         {
-            cnv_Canvas.enabled = true;
+            root.SetActive(true);
         }
 
         public void Hide()
         {
-            cnv_Canvas.enabled = false;
+            root.SetActive(false);
         }
     }
 }

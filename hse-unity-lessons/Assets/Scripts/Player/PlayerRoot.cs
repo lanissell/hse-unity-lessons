@@ -1,3 +1,4 @@
+using Controllers;
 using Player.Systems;
 using UnityEngine;
 
@@ -5,16 +6,17 @@ namespace Player
 {
     public sealed class PlayerRoot : MonoBehaviour
     {
-        private const float SpaceBetweenSystems = 15.0f;
+        private const float SpaceBetweenSystems = 5.0f;
 
         private const float GroundMovementScale = 1.0f;
-        private const float FlyMovementScale = 0.35f;
+        private const float FlyMovementScale = 0.5f;
 
         [Header("Components")]
         [SerializeField]
         private Rigidbody rigidbody;
 
         [Header("Systems")]
+        [Header("Movement")]
         [SerializeField]
         [Space(SpaceBetweenSystems)]
         private PlayerInputSystem playerInputSystem;
@@ -27,10 +29,22 @@ namespace Player
         [Space(SpaceBetweenSystems)]
         private JumpSystem jumpSystem;
 
+        [Header("Health")]
+        [SerializeField]
+        [Space(SpaceBetweenSystems)]
+        private HealthView healthView;
+
+        [SerializeField]
+        private HealthSystem healthSystem;
+
+        private HealthController healthController;
+
         private void Awake()
         {
             moveSystem.Initialize(rigidbody);
             jumpSystem.Initialize(rigidbody);
+
+            healthController = new HealthController(healthSystem.MaxHealth, healthSystem, healthView);
         }
 
         private void OnEnable()
@@ -59,6 +73,7 @@ namespace Player
         private void OnDisable()
         {
             playerInputSystem.Disable();
+            healthController.Dispose();
         }
     }
 }
