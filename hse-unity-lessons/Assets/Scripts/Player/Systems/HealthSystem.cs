@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Player.Systems
 {
     [Serializable]
-    public class HealthSystem : IHealthSystem, IHealthChangeNotificator
+    public sealed class HealthSystem : IHealthSystem, IHealthChangeNotificator
     {
         public event Action<int> HealthAdded;
         public event Action<int> HealthRemoved;
@@ -35,6 +35,5 @@ namespace Player.Systems
             Health += heartsAmount;
             HealthAdded?.Invoke(heartsAmount);
         }
-
     }
 }

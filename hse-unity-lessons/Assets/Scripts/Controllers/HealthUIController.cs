@@ -4,16 +4,17 @@ using System;
 
 namespace Controllers
 {
-    public sealed class HealthController : ControllerBase<HealthView>, IDisposable
+    public sealed class HealthUIController : ControllerBase<HealthView>, IDisposable
     {
         private readonly IHealthChangeNotificator healthChangeNotificator;
 
         private bool disposed;
 
-        public HealthController(int heartsAmount, IHealthChangeNotificator healthChangeNotificator, HealthView view) : base(view)
+        public HealthUIController(int heartsAmount, IHealthChangeNotificator healthChangeNotificator, HealthView view) : base(view)
         {
             this.healthChangeNotificator = healthChangeNotificator;
 
+            View.Initialize();
             View.AddHeart(heartsAmount);
 
             healthChangeNotificator.HealthAdded += OnHealthAdded;

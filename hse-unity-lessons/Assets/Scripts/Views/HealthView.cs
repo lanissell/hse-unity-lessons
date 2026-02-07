@@ -12,7 +12,7 @@ public sealed class HealthView : ViewBase
 
     private readonly List<GameObject> hearts = new List<GameObject>();
 
-    private void Awake()
+    public void Initialize()
     {
         foreach (Transform child in heartsContainer)
         {

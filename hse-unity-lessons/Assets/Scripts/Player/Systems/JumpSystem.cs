@@ -33,6 +33,8 @@ namespace Player.Systems
                 return;
             }
 
+            IsGrounded = false;
+
             var jumpDirection = Vector3.up;
             rigidbody.AddForce(jumpDirection * jumpForce, ForceMode.Impulse);
         }
