@@ -1,5 +1,4 @@
 ﻿using Player.Systems;
-using System;
 using UnityEngine;
 
 namespace Player.Components
@@ -10,7 +9,7 @@ namespace Player.Components
         private const float SpaceBetweenSystems = 5.0f;
 
         private const float GroundMovementScale = 1.0f;
-        private const float FlyMovementScale = 0.5f;
+        private const float FlyMovementScale = 0.75f;
 
         [SerializeField]
         private Rigidbody rigidbody;
@@ -42,8 +41,7 @@ namespace Player.Components
 
         private void FixedUpdate()
         {
-            Jump();
-            Moove();
+            Move();
         }
 
         private void Jump()
@@ -56,7 +54,7 @@ namespace Player.Components
             jumpSystem.CheckGround();
         }
 
-        private void Moove()
+        private void Move()
         {
             var axisScale = jumpSystem.IsGrounded ? GroundMovementScale : FlyMovementScale;
             moveSystem.Move(inputComponent.MoveAxis * axisScale, Time.fixedDeltaTime);

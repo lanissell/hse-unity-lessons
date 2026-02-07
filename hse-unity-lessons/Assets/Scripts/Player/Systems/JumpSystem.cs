@@ -35,6 +35,10 @@ namespace Player.Systems
 
             IsGrounded = false;
 
+            var zeroYVelocity = rigidbody.linearVelocity;
+            zeroYVelocity.y = 0.0f;
+            rigidbody.linearVelocity = zeroYVelocity;
+
             var jumpDirection = Vector3.up;
             rigidbody.AddForce(jumpDirection * jumpForce, ForceMode.Impulse);
         }

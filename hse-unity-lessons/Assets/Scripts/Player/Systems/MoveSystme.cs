@@ -14,6 +14,8 @@ namespace Player.Systems
         [Min(0.0f)]
         private float maxSpeed;
 
+        private float currentSpeed;
+
         private Rigidbody rigidbody;
 
         public void Initialize(Rigidbody rigidbody)
@@ -23,21 +25,12 @@ namespace Player.Systems
 
         public void Move(Vector2 moveAxis, float deltaTime)
         {
-            var moveDirection = new Vector3(moveAxis.x, 0f, moveAxis.y);
-
             var currentVelocity = rigidbody.linearVelocity;
-            var currentHorizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
 
-            var velocityDelta = moveDirection * maxSpeed - currentHorizontalVelocity;
+            var newVelocity = new Vector3(moveAxis.x, 0.0f, moveAxis.y) * maxSpeed;
+            newVelocity.y = currentVelocity.y;
 
-            float maxDeltaSpeed = acceleration * deltaTime;
-
-            if (velocityDelta.magnitude > maxDeltaSpeed)
-            {
-                velocityDelta = velocityDelta.normalized * maxDeltaSpeed;
-            }
-
-            rigidbody.AddForce(velocityDelta / deltaTime, ForceMode.Acceleration);
+            rigidbody.linearVelocity = Vector3.Lerp(rigidbody.linearVelocity, newVelocity, acceleration * deltaTime);
         }
     }
 }

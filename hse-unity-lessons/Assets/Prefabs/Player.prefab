@@ -279,11 +279,11 @@ MonoBehaviour:
   rigidbody: {fileID: 7668967175889117575}
   inputComponent: {fileID: 2286453942439456198}
   moveSystem:
-    acceleration: 10
-    maxSpeed: 10
+    acceleration: 8
+    maxSpeed: 6
   jumpSystem:
     jumpForce: 6
-    groundCheckDistance: 0.51
+    groundCheckDistance: 0.505
     groundMask:
       serializedVersion: 2
       m_Bits: 128

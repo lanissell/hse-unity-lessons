@@ -15,6 +15,8 @@ namespace Controllers
         {
             this.moneyChangeNotificator = moneyChangeNotificator;
 
+            View.SetMoneyAmount(0);
+
             moneyChangeNotificator.MoneyChanged += OnMoneyChanged;
         }
 
