@@ -25,6 +25,11 @@ namespace Player.Systems
 
         public void Move(Vector2 moveAxis, float deltaTime)
         {
+            if (rigidbody.isKinematic)
+            {
+                return;
+            }
+
             var currentVelocity = rigidbody.linearVelocity;
 
             var newVelocity = new Vector3(moveAxis.x, 0.0f, moveAxis.y) * maxSpeed;

@@ -186,6 +186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <InputComponent>k__BackingField: {fileID: 2286453942439456198}
+  <MovementComponent>k__BackingField: {fileID: 6157090371639518567}
 --- !u!114 &2286453942439456198
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -23,7 +23,7 @@ namespace Player.Components
 
         [Header("Systems")]
         [SerializeField]
-        private HealthSystem healthSystem;
+        private HealthSystem healthSystem = new HealthSystem();
 
         public IHealthSystem HealthSystem => healthSystem;
 
@@ -58,7 +58,7 @@ namespace Player.Components
 
         private void OnGameStart()
         {
-            healthSystem.Heal(healthSystem.MaxHealth);
+            healthSystem.Heal(healthSystem.MaxHealth - healthSystem.CurrentHealth);
         }
     }
 }

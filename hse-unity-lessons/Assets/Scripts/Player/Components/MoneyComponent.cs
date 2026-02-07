@@ -11,7 +11,7 @@ namespace Player.Components
         [SerializeField]
         private MoneyView moneyView;
 
-        private MoneySystem moneySystem;
+        private readonly MoneySystem moneySystem = new MoneySystem();
 
         public IMoneySystem MoneySystem => moneySystem;
 
@@ -19,7 +19,6 @@ namespace Player.Components
 
         private void Awake()
         {
-            moneySystem = new MoneySystem();
             moneyUIController = new MoneyUIController(moneyView, moneySystem);
         }
 

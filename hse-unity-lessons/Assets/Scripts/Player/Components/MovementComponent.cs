@@ -23,11 +23,11 @@ namespace Player.Components
         [Header("Movement")]
         [SerializeField]
         [Space(SpaceBetweenSystems)]
-        private MoveSystem moveSystem;
+        private MoveSystem moveSystem = new MoveSystem();
 
         [SerializeField]
         [Space(SpaceBetweenSystems)]
-        private JumpSystem jumpSystem;
+        private JumpSystem jumpSystem = new JumpSystem();
 
         private void Awake()
         {
