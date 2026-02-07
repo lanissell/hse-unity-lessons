@@ -8,14 +8,10 @@ namespace Controllers
 {
     public sealed class MainMenuController : ControllerBase<MainMenuView>, IDisposable
     {
-        private readonly Messenger messenger;
-
         private bool disposed;
 
-        public MainMenuController(MainMenuView mainMenuView, Messenger messenger) : base(mainMenuView)
+        public MainMenuController(MainMenuView mainMenuView) : base(mainMenuView)
         {
-            this.messenger = messenger;
-
             Initialize();
         }
 
@@ -27,7 +23,7 @@ namespace Controllers
 
         private void OnPlayButtonClicked()
         {
-            messenger.Send(new StartGameMessage());
+            Messenger.Instance.Send(new StartGameMessage());
             View.Hide();
         }
 

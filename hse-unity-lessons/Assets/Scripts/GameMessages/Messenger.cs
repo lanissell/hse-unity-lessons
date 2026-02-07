@@ -11,6 +11,10 @@ namespace GameMessages
 
         private bool disposed;
 
+        private static Messenger instance;
+
+        public static Messenger Instance => instance ??= new Messenger();
+
         public void Subscribe<T>(Action handler) where T : IMessage
         {
             if (disposed)

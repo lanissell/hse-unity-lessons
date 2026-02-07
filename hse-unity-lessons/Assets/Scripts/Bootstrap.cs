@@ -1,6 +1,5 @@
 ﻿using Controllers;
 using GameMessages;
-using System;
 using UnityEngine;
 
 [DefaultExecutionOrder(-1)]
@@ -10,25 +9,21 @@ public class Bootstrap : MonoBehaviour
     [SerializeField]
     private MainMenuView mainMenuView;
 
-    private Messenger messenger;
-
     private MainMenuController mainMenuController;
 
     private void Awake()
     {
-        messenger = new Messenger();
-
         InitializeUI();
     }
 
     private void InitializeUI()
     {
-        mainMenuController = new MainMenuController(mainMenuView, messenger);
+        mainMenuController = new MainMenuController(mainMenuView);
     }
 
     private void OnDestroy()
     {
-        messenger.Dispose();
+        Messenger.Instance.Dispose();
         mainMenuController.Dispose();
     }
 }
