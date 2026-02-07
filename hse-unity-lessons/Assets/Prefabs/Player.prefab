@@ -185,6 +185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8104e813315a9e40872319716d9147a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <InputComponent>k__BackingField: {fileID: 2286453942439456198}
 --- !u!114 &2286453942439456198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,4 +317,4 @@ MonoBehaviour:
   healthView: {fileID: 0}
   healView: {fileID: 0}
   healthSystem:
-    maxHealth: 0
+    maxHealth: 5

@@ -69,8 +69,6 @@ namespace GameMessages
                 return;
             }
 
-            Debug.Log($"Message of type {messageType.Name} sent with {handlers.Count} handlers.");
-
             foreach (var handler in handlers)
             {
                 handler?.Invoke();

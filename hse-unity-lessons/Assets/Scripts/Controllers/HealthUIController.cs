@@ -10,12 +10,11 @@ namespace Controllers
 
         private bool disposed;
 
-        public HealthUIController(int heartsAmount, IHealthChangeNotificator healthChangeNotificator, HealthView view) : base(view)
+        public HealthUIController(IHealthChangeNotificator healthChangeNotificator, HealthView view) : base(view)
         {
             this.healthChangeNotificator = healthChangeNotificator;
 
             View.Initialize();
-            View.AddHeart(heartsAmount);
 
             healthChangeNotificator.HealthAdded += OnHealthAdded;
             healthChangeNotificator.HealthRemoved += OnHealthRemoved;

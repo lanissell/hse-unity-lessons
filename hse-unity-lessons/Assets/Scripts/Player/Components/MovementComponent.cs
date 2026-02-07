@@ -14,6 +14,8 @@ namespace Player.Components
         [SerializeField]
         private Rigidbody rigidbody;
 
+        public Rigidbody Rigidbody => rigidbody;
+
         [SerializeField]
         private InputComponent inputComponent;
 

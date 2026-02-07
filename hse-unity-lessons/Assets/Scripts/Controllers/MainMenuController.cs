@@ -12,13 +12,12 @@ namespace Controllers
 
         public MainMenuController(MainMenuView mainMenuView) : base(mainMenuView)
         {
-            Initialize();
-        }
-
-        private void Initialize()
-        {
             View.PlayButtonClicked.AddListener(OnPlayButtonClicked);
             View.ExitButtonClicked.AddListener(OnExitButtonClicked);
+
+            View.Show();
+
+            Messenger.Instance.Subscribe<GameCompleteMessage>(OnGameComplete);
         }
 
         private void OnPlayButtonClicked()
@@ -32,6 +31,11 @@ namespace Controllers
             Application.Quit();
         }
 
+        private void OnGameComplete()
+        {
+            View.Show();
+        }
+
         public void Dispose()
         {
             if (disposed)
@@ -43,6 +47,8 @@ namespace Controllers
 
             View.PlayButtonClicked.RemoveListener(OnPlayButtonClicked);
             View.ExitButtonClicked.RemoveListener(OnExitButtonClicked);
+
+            Messenger.Instance.Unsubscribe<GameCompleteMessage>(OnGameComplete);
         }
     }
 }

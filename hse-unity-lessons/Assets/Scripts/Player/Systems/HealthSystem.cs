@@ -33,6 +33,7 @@ namespace Player.Systems
         public void Heal(int heartsAmount)
         {
             CurrentHealth += heartsAmount;
+
             HealthAdded?.Invoke(heartsAmount);
         }
     }
