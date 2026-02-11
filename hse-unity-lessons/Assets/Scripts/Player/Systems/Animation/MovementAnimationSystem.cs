@@ -6,8 +6,7 @@ namespace Player.Systems.Animation
     [Serializable]
     public sealed class MovementAnimationSystem
     {
-        private static readonly int MoveX = Animator.StringToHash("MoveX");
-        private static readonly int MoveY = Animator.StringToHash("MoveY");
+        private static readonly int MoveSpeed = Animator.StringToHash("MoveSpeed");
         private static readonly int Jump = Animator.StringToHash("Jump");
         private static readonly int IsGrounded = Animator.StringToHash("IsGrounded");
 
@@ -17,14 +16,13 @@ namespace Player.Systems.Animation
         [SerializeField]
         private float lerpSpeed;
 
-        private Vector3 currentDirection;
+        private float currentSpeed;
 
-        public void AnimateMovement(Vector3 movementDirection, float deltaTime)
+        public void AnimateMovement(float moveSpeed, float deltaTime)
         {
-            currentDirection = Vector3.Lerp(currentDirection, movementDirection, deltaTime * lerpSpeed);
+            currentSpeed = Mathf.Lerp(currentSpeed, moveSpeed, lerpSpeed * deltaTime);
 
-            animator?.SetFloat(MoveX, currentDirection.x);
-            animator?.SetFloat(MoveY, currentDirection.z);
+            animator?.SetFloat(MoveSpeed, currentSpeed);
         }
 
         public void SetIsGrounded(bool isGrounded)

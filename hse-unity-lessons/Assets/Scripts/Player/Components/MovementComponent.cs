@@ -32,11 +32,11 @@ namespace Player.Components
 
         [SerializeField]
         [Space(SpaceBetweenSystems)]
-        private MovementAnimationSystem movementAnimationSystem = new MovementAnimationSystem();
+        private RotateSystem rotateSystem = new RotateSystem();
 
         [SerializeField]
         [Space(SpaceBetweenSystems)]
-        private RotateSystem rotateSystem = new RotateSystem();
+        private MovementAnimationSystem movementAnimationSystem = new MovementAnimationSystem();
 
         private void Awake()
         {
@@ -47,7 +47,6 @@ namespace Player.Components
         private void Update()
         {
             Jump();
-            Rotate();
         }
 
         private void FixedUpdate()
@@ -72,22 +71,14 @@ namespace Player.Components
             float deltaTime = Time.fixedDeltaTime;
 
             var axisScale = jumpSystem.IsGrounded ? GroundMovementScale : FlyMovementScale;
-            var moveAxis = inputComponent.MoveAxis * axisScale;
+            var moveAxis = inputComponent.MoveAxis;
 
-            var moveDirection = new Vector3(moveAxis.x, 0.0f, moveAxis.y);
-            moveSystem.Move(moveDirection.normalized, deltaTime);
+            var moveDirection = new Vector3(moveAxis.x, 0.0f, moveAxis.y).normalized * axisScale;
 
-            var animationDirection = transform.GetChild(0).InverseTransformDirection(moveDirection);
-            movementAnimationSystem.AnimateMovement(animationDirection, deltaTime);
-        }
+            rotateSystem.RotateToMousePosition(transform, moveDirection);
+            moveSystem.Move(moveDirection, deltaTime);
 
-        private void Rotate()
-        {
-            var playerTransform = rigidbody.transform;
-            var mousePosition = inputComponent.MousePosition;
-            var camera = Camera.main;
-
-            rotateSystem.RotateToMousePosition(playerTransform, mousePosition, camera);
+            movementAnimationSystem.AnimateMovement(moveAxis.magnitude, Time.fixedDeltaTime);
         }
     }
 }

@@ -1,10 +1,11 @@
-﻿using GameMessages;
-using GameMessages.Messages;
-using Player;
+﻿using Player;
+using System;
 using UnityEngine;
 
-public class Key : MonoBehaviour
+public sealed class Key : MonoBehaviour
 {
+    public event Action KeyTook;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!other.TryGetComponent(out PlayerRoot _))
@@ -12,7 +13,7 @@ public class Key : MonoBehaviour
             return;
         }
 
-        Messenger.Instance.Send(new KeyMessage());
+        KeyTook?.Invoke();
         gameObject.SetActive(false);
     }
 }

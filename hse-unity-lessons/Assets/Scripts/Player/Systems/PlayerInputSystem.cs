@@ -13,7 +13,7 @@ namespace Player.Systems
         [Space(SpaceBetweenActions)]
         private InputAction mousePositionAction;
 
-        public Vector2 MouseScreenPosition => mousePositionAction.ReadValue<Vector2>();
+        public Vector2 MouseScreenPosition { get; private set; }
 
         [SerializeField]
         [Space(SpaceBetweenActions)]
@@ -36,7 +36,8 @@ namespace Player.Systems
 
         public void ReadInput()
         {
-            MoveAxis = moveAction.ReadValue<Vector2>(); ;
+            MoveAxis = moveAction.ReadValue<Vector2>();
+            MouseScreenPosition = mousePositionAction.ReadValue<Vector2>();
         }
 
         public void Disable()

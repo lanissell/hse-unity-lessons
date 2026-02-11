@@ -215,21 +215,18 @@ MonoBehaviour:
   inputComponent: {fileID: 2286453942439456198}
   moveSystem:
     acceleration: 4
-    maxSpeed: 6
+    maxSpeed: 7
   jumpSystem:
     jumpForce: 6
     groundCheckDistance: 0.505
     groundMask:
       serializedVersion: 2
       m_Bits: 128
+  rotateSystem:
+    lerpSpeed: 15
   movementAnimationSystem:
     animator: {fileID: 3633198447001535394}
-    lerpSpeed: 15
-  rotateSystem:
-    groundLayerMask:
-      serializedVersion: 2
-      m_Bits: 448
-    lerpSpeed: 15
+    lerpSpeed: 10
 --- !u!114 &2408567849485268377
 MonoBehaviour:
   m_ObjectHideFlags: 0
