@@ -73,13 +73,12 @@ namespace Player.Components
 
             var axisScale = jumpSystem.IsGrounded ? GroundMovementScale : FlyMovementScale;
             var moveAxis = inputComponent.MoveAxis * axisScale;
-            var moveDirection = new Vector3(moveAxis.x, 0.0f, moveAxis.y);
 
+            var moveDirection = new Vector3(moveAxis.x, 0.0f, moveAxis.y);
             moveSystem.Move(moveDirection.normalized, deltaTime);
 
-            moveDirection = transform.GetChild(0).InverseTransformDirection(moveDirection);
-
-            movementAnimationSystem.AnimateMovement(moveDirection.normalized, deltaTime);
+            var animationDirection = transform.GetChild(0).InverseTransformDirection(moveDirection);
+            movementAnimationSystem.AnimateMovement(animationDirection, deltaTime);
         }
 
         private void Rotate()

@@ -17,12 +17,10 @@ namespace Player.Systems
         private float currentSpeed;
 
         private Rigidbody rigidbody;
-        private Transform transform;
 
         public void Initialize(Rigidbody rigidbody)
         {
             this.rigidbody = rigidbody;
-            this.transform = rigidbody.transform;
         }
 
         public void Move(Vector3 moveDirection, float deltaTime)

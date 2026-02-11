@@ -17,14 +17,14 @@ namespace Player.Systems.Animation
         [SerializeField]
         private float lerpSpeed;
 
-        private Vector3 movementDirection;
+        private Vector3 currentDirection;
 
-        public void AnimateMovement(Vector3 axis, float deltaTime)
+        public void AnimateMovement(Vector3 movementDirection, float deltaTime)
         {
-            movementDirection = Vector3.Lerp(movementDirection, axis, deltaTime * lerpSpeed);
+            currentDirection = Vector3.Lerp(currentDirection, movementDirection, deltaTime * lerpSpeed);
 
-            animator?.SetFloat(MoveX, movementDirection.x);
-            animator?.SetFloat(MoveY, movementDirection.z);
+            animator?.SetFloat(MoveX, currentDirection.x);
+            animator?.SetFloat(MoveY, currentDirection.z);
         }
 
         public void SetIsGrounded(bool isGrounded)
