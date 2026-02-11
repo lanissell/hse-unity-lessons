@@ -8,6 +8,8 @@ namespace Player.Components
         [SerializeField]
         private PlayerInputSystem playerInputSystem;
 
+        public Vector2 MousePosition => playerInputSystem.MouseScreenPosition;
+
         public Vector2 MoveAxis => playerInputSystem.MoveAxis;
 
         public bool NeedJumpInThisFrame => playerInputSystem.JumpPressed;
@@ -19,7 +21,7 @@ namespace Player.Components
 
         private void Update()
         {
-            playerInputSystem.ReadInput(Time.deltaTime);
+            playerInputSystem.ReadInput();
         }
 
         private void OnDisable()

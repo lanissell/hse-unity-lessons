@@ -1,0 +1,40 @@
+﻿using System;
+using UnityEngine;
+
+namespace Player.Systems.Animation
+{
+    [Serializable]
+    public sealed class MovementAnimationSystem
+    {
+        private static readonly int MoveX = Animator.StringToHash("MoveX");
+        private static readonly int MoveY = Animator.StringToHash("MoveY");
+        private static readonly int Jump = Animator.StringToHash("Jump");
+        private static readonly int IsGrounded = Animator.StringToHash("IsGrounded");
+
+        [SerializeField]
+        private Animator animator;
+
+        [SerializeField]
+        private float lerpSpeed;
+
+        private Vector3 movementDirection;
+
+        public void AnimateMovement(Vector3 axis, float deltaTime)
+        {
+            movementDirection = Vector3.Lerp(movementDirection, axis, deltaTime * lerpSpeed);
+
+            animator?.SetFloat(MoveX, movementDirection.x);
+            animator?.SetFloat(MoveY, movementDirection.z);
+        }
+
+        public void SetIsGrounded(bool isGrounded)
+        {
+            animator?.SetBool(IsGrounded, isGrounded);
+        }
+
+        public void AnimateJump()
+        {
+            animator?.SetTrigger(Jump);
+        }
+    }
+}

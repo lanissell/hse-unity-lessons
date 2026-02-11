@@ -1,4 +1,5 @@
 ﻿using Player.Systems;
+using Player.Systems.Animation;
 using UnityEngine;
 
 namespace Player.Components
@@ -29,6 +30,14 @@ namespace Player.Components
         [Space(SpaceBetweenSystems)]
         private JumpSystem jumpSystem = new JumpSystem();
 
+        [SerializeField]
+        [Space(SpaceBetweenSystems)]
+        private MovementAnimationSystem movementAnimationSystem = new MovementAnimationSystem();
+
+        [SerializeField]
+        [Space(SpaceBetweenSystems)]
+        private RotateSystem rotateSystem = new RotateSystem();
+
         private void Awake()
         {
             moveSystem.Initialize(rigidbody);
@@ -38,6 +47,7 @@ namespace Player.Components
         private void Update()
         {
             Jump();
+            Rotate();
         }
 
         private void FixedUpdate()
@@ -50,20 +60,35 @@ namespace Player.Components
             if (inputComponent.NeedJumpInThisFrame)
             {
                 jumpSystem.Jump();
+                movementAnimationSystem.AnimateJump();
             }
 
             jumpSystem.CheckGround();
+            movementAnimationSystem.SetIsGrounded(jumpSystem.IsGrounded);
         }
 
         private void Move()
         {
+            float deltaTime = Time.fixedDeltaTime;
+
             var axisScale = jumpSystem.IsGrounded ? GroundMovementScale : FlyMovementScale;
-            moveSystem.Move(inputComponent.MoveAxis * axisScale, Time.fixedDeltaTime);
+            var moveAxis = inputComponent.MoveAxis * axisScale;
+            var moveDirection = new Vector3(moveAxis.x, 0.0f, moveAxis.y);
+
+            moveSystem.Move(moveDirection.normalized, deltaTime);
+
+            moveDirection = transform.GetChild(0).InverseTransformDirection(moveDirection);
+
+            movementAnimationSystem.AnimateMovement(moveDirection.normalized, deltaTime);
         }
 
-        private void OnDrawGizmos()
+        private void Rotate()
         {
-            Gizmos.DrawRay(transform.position, -transform.up * 0.51f);
+            var playerTransform = rigidbody.transform;
+            var mousePosition = inputComponent.MousePosition;
+            var camera = Camera.main;
+
+            rotateSystem.RotateToMousePosition(playerTransform, mousePosition, camera);
         }
     }
 }

@@ -11,6 +11,12 @@ namespace Player.Systems
 
         [SerializeField]
         [Space(SpaceBetweenActions)]
+        private InputAction mousePositionAction;
+
+        public Vector2 MouseScreenPosition => mousePositionAction.ReadValue<Vector2>();
+
+        [SerializeField]
+        [Space(SpaceBetweenActions)]
         private InputAction moveAction;
 
         public Vector2 MoveAxis { get; private set; }
@@ -25,17 +31,19 @@ namespace Player.Systems
         {
             moveAction.Enable();
             jumpAction.Enable();
+            mousePositionAction.Enable();
         }
 
-        public void ReadInput(float deltaTime)
+        public void ReadInput()
         {
-            MoveAxis = Vector2.Lerp(moveAction.ReadValue<Vector2>().normalized, MoveAxis, deltaTime);
+            MoveAxis = moveAction.ReadValue<Vector2>(); ;
         }
 
         public void Disable()
         {
             moveAction.Disable();
             jumpAction.Disable();
+            mousePositionAction.Disable();
         }
     }
 }

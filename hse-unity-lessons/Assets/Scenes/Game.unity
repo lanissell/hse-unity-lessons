@@ -206,13 +206,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 60135126}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 3.49, z: -2.37}
+  m_LocalRotation: {x: 0.60876137, y: 0, z: 0, w: 0.7933534}
+  m_LocalPosition: {x: 0, y: 10, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 75, y: 0, z: 0}
 --- !u!114 &60135130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,7 +271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1095707221}
   speed: 5
-  offset: {x: 0, y: 5, z: -5}
+  offset: {x: 0, y: 10, z: -2}
 --- !u!1 &203810976
 GameObject:
   m_ObjectHideFlags: 0
@@ -648,10 +648,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2408567849485268377, guid: cae29286ab3a075499c962c33e168a98, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2408567849485268377, guid: cae29286ab3a075499c962c33e168a98, type: 3}
       propertyPath: moneyView
       value: 
       objectReference: {fileID: 363896193}
@@ -667,10 +663,6 @@ PrefabInstance:
       propertyPath: healthView
       value: 
       objectReference: {fileID: 363896192}
-    - target: {fileID: 4701900430541250930, guid: cae29286ab3a075499c962c33e168a98, type: 3}
-      propertyPath: healthSystem.maxHealth
-      value: 5
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

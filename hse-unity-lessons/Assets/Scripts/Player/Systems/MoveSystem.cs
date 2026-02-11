@@ -17,13 +17,15 @@ namespace Player.Systems
         private float currentSpeed;
 
         private Rigidbody rigidbody;
+        private Transform transform;
 
         public void Initialize(Rigidbody rigidbody)
         {
             this.rigidbody = rigidbody;
+            this.transform = rigidbody.transform;
         }
 
-        public void Move(Vector2 moveAxis, float deltaTime)
+        public void Move(Vector3 moveDirection, float deltaTime)
         {
             if (rigidbody.isKinematic)
             {
@@ -31,8 +33,7 @@ namespace Player.Systems
             }
 
             var currentVelocity = rigidbody.linearVelocity;
-
-            var newVelocity = new Vector3(moveAxis.x, 0.0f, moveAxis.y) * maxSpeed;
+            var newVelocity = moveDirection * maxSpeed;
             newVelocity.y = currentVelocity.y;
 
             rigidbody.linearVelocity = Vector3.Lerp(rigidbody.linearVelocity, newVelocity, acceleration * deltaTime);
